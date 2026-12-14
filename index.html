@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colegio San Tarsicio – Second Term Evaluation 2026–2027 (English 7th Grade)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+    body {
+      font-family: 'Times New Roman', Georgia, serif;
+      background-color: #e5e7eb;
+      color: #000000;
+      margin: 0;
+      padding: 0;
+    }
+    .ui-sans {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+    .exam-sheet {
+      width: 210mm;
+      max-width: 100%;
+      margin: 16px auto;
+      background: #ffffff;
+      color: #000000;
+      padding: 16mm 16mm 14mm 16mm;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      border: 1px solid #d1d5db;
+    }
+    .exam-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5pt;
+    }
+    .exam-table th,
+    .exam-table td {
+      border: 1px solid #000000;
+      padding: 5px 8px;
+      vertical-align: top;
+      text-align: left;
+    }
+    .exam-table th {
+      background-color: #f3f4f6;
+      font-weight: bold;
+    }
+    .section-banner {
+      border-top: 2px solid #000000;
+      border-bottom: 2px solid #000000;
+      background-color: #f3f4f6;
+      padding: 5px 10px;
+      margin-top: 18px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      font-size: 12pt;
+      letter-spacing: 0.03em;
+    }
+    .task-heading {
+      font-weight: bold;
+      font-size: 11pt;
+      margin-top: 12px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .reading-box {
+      border: 1px solid #000000;
+      padding: 10px 12px;
+      margin: 8px 0;
+      background-color: #ffffff;
+      font-size: 10.5pt;
+      line-height: 1.45;
+      text-align: justify;
+    }
+    .blank-line {
+      display: inline-block;
+      border-bottom: 1px solid #000000;
+      min-width: 110px;
+      height: 14px;
+    }
+    .blank-line-wide {
+      display: inline-block;
+      border-bottom: 1px solid #000000;
+      width: 100%;
+      height: 18px;
+    }
+    .writing-line {
+      border-bottom: 1px solid #4b5563;
+      height: 24px;
+      width: 100%;
+    }
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .exam-sheet {
+        box-shadow: none;
+        border: none;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP CONTROL TOOLBAR (HIDDEN WHEN PRINTING / EXPORTING PDF) -->
+  <div class="no-print sticky top-0 z-50 bg-slate-900 text-white border-b border-slate-700 px-4 py-3 shadow-lg ui-sans">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Colegio San Tarsicio · Official Assessment Suite</span>
+        <h1 class="text-sm sm:text-base font-extrabold">Second Term Evaluation 2026–2027 – Matías Gómez (7th Grade · B1)</h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+        <button onclick="switchDocTab('student')" id="tabStudent" class="bg-white text-slate-900 px-3.5 py-2 rounded-lg cursor-pointer">
+          📄 PDF 1: Student Examination
+        </button>
+        <button onclick="switchDocTab('teacher')" id="tabTeacher" class="bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/50 px-3.5 py-2 rounded-lg cursor-pointer">
+          🔐 PDF 2: Teacher Answer Key & Scripts
+        </button>
+        <button onclick="exportStudentPDF()" class="bg-blue-600 hover:bg-blue-500 text-white px-3.5 py-2 rounded-lg shadow cursor-pointer">
+          📥 Download Student Exam PDF
+        </button>
+        <button onclick="exportTeacherPDF()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-3.5 py-2 rounded-lg shadow cursor-pointer">
+          📥 Download Teacher Key PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- British English Audio Playback Controls for Section 1 Listening -->
+    <div class="max-w-6xl mx-auto mt-2.5 pt-2.5 border-t border-slate-800 space-y-2 text-xs">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2.5 py-0.5 rounded-full font-bold">
+            🎧 Official Exam Audio Studio (UK English)
+          </span>
+          <span id="audioStatusBadge" class="text-slate-300 font-medium">Ready · Scripts hidden in Student Exam view</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="flex items-center gap-1 text-slate-300">
+            <span>Speed:</span>
+            <select id="audioSpeedSelect" class="bg-slate-800 border border-slate-600 text-white rounded px-2 py-0.5 font-bold">
+              <option value="0.82">0.82x (Slow / Clear)</option>
+              <option value="0.93" selected>0.93x (Exam Standard)</option>
+              <option value="1.05">1.05x (Natural)</option>
+            </select>
+          </label>
+          <label class="flex items-center gap-1 text-slate-300 cursor-pointer">
+            <input type="checkbox" id="examDoublePlayToggle" checked class="accent-emerald-500" />
+            <span>Play twice (Exam mode)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="playExamAudio('track1')" id="btnPlayTrack1" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-1.5 rounded-lg cursor-pointer shadow-sm">
+            🔊 Play Track 1 (Task 1: Interview – 2 Voices)
+          </button>
+          <button onclick="playExamAudio('track2')" id="btnPlayTrack2" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-1.5 rounded-lg cursor-pointer shadow-sm">
+            🔊 Play Track 2 (Task 2: Expedition Talk)
+          </button>
+          <button onclick="togglePauseExamAudio()" id="btnPauseAudio" class="bg-amber-600 hover:bg-amber-500 text-white font-bold px-3 py-1.5 rounded-lg cursor-pointer">
+            ⏸ Pause / Resume
+          </button>
+          <button onclick="stopExamAudio()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-3 py-1.5 rounded-lg cursor-pointer">
+            ⏹ Stop
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="exportAudioCueSheet()" class="bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 font-bold px-2.5 py-1 rounded-lg cursor-pointer">
+            📥 Download Track 1 &amp; 2 Audio Chime + Script (.txt)
+          </button>
+        </div>
+      </div>
+
+      <!-- Visual Progress Bar -->
+      <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+        <div id="audioProgressBar" class="bg-emerald-400 h-full w-0 transition-all duration-300"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       DOCUMENT 1: STUDENT EXAMINATION PAPER (100 MARKS)
+       ========================================================================= -->
+  <div id="doc-student-wrapper">
+    <div id="studentExamSheet" class="exam-sheet">
+
+      <!-- FORMAL SCHOOL HEADER REPRODUCING FIRST TERM EVALUATION -->
+      <table class="exam-table" style="margin-bottom: 10px;">
+        <tr>
+          <td style="width: 24%; text-align: center; vertical-align: middle;">
+            <div style="font-weight: bold; font-size: 13pt; letter-spacing: 0.05em;">COLEGIO<br>SAN TARSICIO</div>
+            <div style="font-size: 8.5pt; margin-top: 3px;">Bogotá, Colombia</div>
+          </td>
+          <td style="width: 52%; text-align: center; vertical-align: middle;">
+            <div style="font-weight: bold; font-size: 12.5pt;">SECOND TERM EVALUATION 2026–2027</div>
+            <div style="font-weight: bold; font-size: 11pt; margin-top: 2px;">ENGLISH – 7TH GRADE (CEFR LEVEL B1)</div>
+            <div style="font-size: 9pt; margin-top: 3px;">Cumulative Assessment: Second Term (60%) &amp; First Term (40%)</div>
+          </td>
+          <td style="width: 24%; font-size: 9.5pt; vertical-align: middle;">
+            <div><strong>TOTAL SCORE:</strong></div>
+            <div style="font-size: 13pt; font-weight: bold; margin: 4px 0;">_____ / 75</div>
+            <div><strong>GRADE:</strong> _____ / 5.0</div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2"><strong>STUDENT NAME:</strong> Matías Gómez</td>
+          <td><strong>DATE:</strong> ____ / ____ / 2027</td>
+        </tr>
+      </table>
+
+      <!-- SCORE SUMMARY & SELF-EVALUATION BOX -->
+      <table class="exam-table" style="margin-bottom: 12px; font-size: 9.5pt;">
+        <thead>
+          <tr>
+            <th>SECTION 1: LISTENING</th>
+            <th>SECTION 2: READING</th>
+            <th>SECTION 3: GRAMMAR &amp; USE OF ENGLISH</th>
+            <th>FINAL MARK</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align: center;">_____ / 25</td>
+            <td style="text-align: center;">_____ / 25</td>
+            <td style="text-align: center;">_____ / 25</td>
+            <td style="text-align: center; font-weight: bold;">_____ / 75</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p style="font-size: 9.5pt; margin-bottom: 8px;">
+        <strong>GENERAL INSTRUCTIONS:</strong> Read every instruction carefully before answering. Write clearly in black or blue pen. Check your verb forms, spelling, and punctuation before handing in your evaluation. Recommended duration: 90 minutes.
+      </p>
+
+      <!-- =====================================================================
+           SECTION ONE: LISTENING (25 MARKS)
+           ===================================================================== -->
+      <div class="section-banner">
+        <span>SECTION 1 – LISTENING COMPREHENSION</span>
+        <span>/ 25 MARKS</span>
+      </div>
+
+      <div class="task-heading">TASK 1. Multiple Choice (15 marks – 2.5 points each)</div>
+      <p style="font-size: 10pt; margin-bottom: 8px;">
+        You will hear an interview with a sixteen-year-old student called <strong>Lucas Bennett</strong>, who is talking about his recent volunteering experience and his plans for the future. For each question (1–6), circle the correct answer (<strong>A, B, or C</strong>). You will hear the recording twice.
+      </p>
+
+      <div style="font-size: 10pt; space-y: 8px;">
+        <p style="margin-bottom: 6px;">
+          <strong>1. How long has Lucas been a volunteer at the coastal marine centre?</strong><br>
+          A. Since he started seventh grade.<br>
+          B. For the past six months.<br>
+          C. Since last summer holidays.
+        </p>
+        <p style="margin-bottom: 6px;">
+          <strong>2. What does Lucas say about his first week at the centre?</strong><br>
+          A. He had already learned how to clean the turtle tanks before arriving.<br>
+          B. He felt exhausted because he was not used to waking up early.<br>
+          C. He immediately gave guided tours to large groups of tourists.
+        </p>
+        <p style="margin-bottom: 6px;">
+          <strong>3. What has been Lucas’s most exciting achievement so far?</strong><br>
+          A. Helping release thirty young sea turtles into the ocean.<br>
+          B. Discovering a new species of jellyfish near the harbour.<br>
+          C. Winning a national photography prize for his wildlife photos.
+        </p>
+        <p style="margin-bottom: 6px;">
+          <strong>4. Why wasn’t Lucas able to join last Saturday’s boat survey?</strong><br>
+          A. The research boat left earlier than scheduled.<br>
+          B. He was revising for an important school science exam.<br>
+          C. Strong winds forced the team to cancel the trip.
+        </p>
+        <p style="margin-bottom: 6px;">
+          <strong>5. What are Lucas and his team doing next Friday afternoon?</strong><br>
+          A. They are travelling to London for a youth conference.<br>
+          B. They are planting trees along the local river.<br>
+          C. They are presenting a marine conservation workshop at his school.
+        </p>
+        <p style="margin-bottom: 6px;">
+          <strong>6. What does Lucas say about his long-term future plans?</strong><br>
+          A. He is going to study marine biology at university.<br>
+          B. He has already applied for a job on an international research ship.<br>
+          C. He thinks he will probably become a secondary school geography teacher.
+        </p>
+      </div>
+
+      <div class="task-heading" style="margin-top: 14px;">TASK 2. Note Completion (10 marks – 1.25 points each)</div>
+      <p style="font-size: 10pt; margin-bottom: 8px;">
+        You will hear a speaker giving a talk about a young explorer called <strong>Elena Morales</strong> and her recent mountain expedition. Complete the notes below. Write <strong>NO MORE THAN THREE WORDS AND/OR A NUMBER</strong> for each answer.
+      </p>
+
+      <div class="reading-box" style="font-size: 10pt;">
+        <div style="text-align: center; font-weight: bold; font-size: 11pt; margin-bottom: 6px; text-decoration: underline;">
+          YOUNG EXPLORER PROFILE: ELENA MORALES
+        </div>
+        <p style="margin-bottom: 5px;"><strong>Background and Experience</strong></p>
+        <p style="margin-bottom: 5px;">• Elena has been interested in mountain climbing since she was <strong>1.</strong> <span class="blank-line"></span> years old.</p>
+        <p style="margin-bottom: 5px;">• So far, she has climbed <strong>2.</strong> <span class="blank-line"></span> major peaks across South America.</p>
+        <p style="margin-bottom: 8px;">• Before last month, she had never experienced temperatures below <strong>3.</strong> <span class="blank-line"></span> degrees Celsius.</p>
+
+        <p style="margin-bottom: 5px;"><strong>The Recent Expedition</strong></p>
+        <p style="margin-bottom: 5px;">• Her team arrived at the base camp on <strong>4.</strong> <span class="blank-line"></span>.</p>
+        <p style="margin-bottom: 5px;">• While they were crossing a narrow ice ridge, a sudden <strong>5.</strong> <span class="blank-line"></span> forced them to stop for three hours.</p>
+        <p style="margin-bottom: 8px;">• Elena stayed calm because she is a very <strong>6.</strong> <span class="blank-line"></span> and determined leader.</p>
+
+        <p style="margin-bottom: 5px;"><strong>Upcoming Plans</strong></p>
+        <p style="margin-bottom: 5px;">• Next month, Elena is giving a talk at the <strong>7.</strong> <span class="blank-line"></span> in Bogotá.</p>
+        <p style="margin-bottom: 2px;">• Next year, she is going to write a <strong>8.</strong> <span class="blank-line"></span> to inspire teenage adventurers.</p>
+      </div>
+
+      <!-- =====================================================================
+           SECTION TWO: READING (25 MARKS)
+           ===================================================================== -->
+      <div class="section-banner page-break">
+        <span>SECTION 2 – READING COMPREHENSION</span>
+        <span>/ 25 MARKS</span>
+      </div>
+
+      <div class="task-heading">TASK 1. Matching People with Texts (10 marks – 2 points each)</div>
+      <p style="font-size: 10pt; margin-bottom: 8px;">
+        Five teenagers want to join a weekend activity or holiday programme. Read the descriptions of the five people (1–5) and the eight programme advertisements (<strong>A–H</strong>). Decide which programme is the most suitable for each teenager. Write the correct letter (<strong>A–H</strong>) in the table. There are <strong>three EXTRA options</strong>.
+      </p>
+
+      <table class="exam-table" style="font-size: 9.2pt; margin-bottom: 8px;">
+        <tr>
+          <td style="width: 50%;">
+            <strong>A. Young Robotics &amp; Coding Lab</strong><br>
+            Have you ever wanted to build your own autonomous robot? In this four-week Saturday course, students work in small teams to design and programme smart sensors. No previous coding experience is required, and all equipment is provided.
+          </td>
+          <td style="width: 50%;">
+            <strong>B. Andean Cloud Forest Trail</strong><br>
+            Join our experienced wildlife guides for a one-day weekend hike high in the mountains. You will observe rare hummingbirds and spectacled bear tracks while learning how local conservationists have protected this ecosystem for twenty years.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <strong>C. Junior Theatre &amp; Improvisation Workshop</strong><br>
+            Are you outgoing and talkative, or would you like to become more confident speaking in public? Every Sunday morning, participants practise drama games, voice projection, and short comedy scenes. A final show for parents takes place next month.
+          </td>
+          <td>
+            <strong>D. City Photography Marathon</strong><br>
+            Spend Saturday exploring historic neighbourhoods with a professional photographer. You will learn how to capture movement, light, and street architecture. Participants must bring their own digital camera or smartphone. No indoor studio work.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <strong>E. Coastal Sailing &amp; Navigation Camp</strong><br>
+            Designed for teenagers who have already completed a basic swimming test, this five-day holiday camp teaches wind reading, knot tying, and team boat handling. Accommodation is in shared wooden cabins right beside the beach.
+          </td>
+          <td>
+            <strong>F. Creative Short-Story Club</strong><br>
+            Do you enjoy inventing mysterious plots and memorable characters? Our online evening club meets twice a week to share drafts, improve descriptive vocabulary, and prepare entries for an international youth writing competition.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <strong>G. Community Kitchen &amp; Baking Project</strong><br>
+            Learn how to prepare healthy meals and traditional pastries from scratch! Students work in pairs in a modern kitchen, and at the end of each session, all food is donated to a local senior citizens’ home.
+          </td>
+          <td>
+            <strong>H. Indoor Climbing &amp; Fitness Academy</strong><br>
+            Build strength, balance, and focus on our fifteen-metre indoor climbing walls. Certified instructors supervise every session, making it ideal for active teenagers who prefer indoor sports regardless of the weather.
+          </td>
+        </tr>
+      </table>
+
+      <table class="exam-table" style="font-size: 9.5pt; margin-bottom: 10px;">
+        <thead>
+          <tr>
+            <th style="width: 82%;">Teenager Profile</th>
+            <th style="width: 18%; text-align: center;">Programme (A–H)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Mateo</strong> is quite shy and nervous when speaking in front of his classmates. He wants a fun weekend activity where he can build confidence, work with friendly peers, and perform on stage.</td>
+            <td style="text-align: center; font-weight: bold;"></td>
+          </tr>
+          <tr>
+            <td><strong>2. Valeria</strong> has loved nature since she was a child and enjoys walking in the fresh mountain air. She wants a weekend outdoor trip where she can spot wild animals and learn about environmental protection.</td>
+            <td style="text-align: center; font-weight: bold;"></td>
+          </tr>
+          <tr>
+            <td><strong>3. Tomás</strong> is a very organized, patient student who loves technology. He has never built a machine before, so he is looking for a beginner-friendly Saturday workshop where he can learn programming in a team.</td>
+            <td style="text-align: center; font-weight: bold;"></td>
+          </tr>
+          <tr>
+            <td><strong>4. Camila</strong> is caring and generous, and she wants to spend her free time helping people in her neighbourhood. She enjoys practical indoor activities and loves preparing delicious dishes for others.</td>
+            <td style="text-align: center; font-weight: bold;"></td>
+          </tr>
+          <tr>
+            <td><strong>5. Sebastián</strong> is imaginative and prefers quiet activities he can do from home on weekday evenings. He has already written two mystery stories and wants feedback to enter a contest.</td>
+            <td style="text-align: center; font-weight: bold;"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="task-heading">TASK 2. Short Answer Questions (3 marks – 1 point each)</div>
+      <p style="font-size: 10pt; margin-bottom: 6px;">
+        Answer the following questions in <strong>complete sentences</strong>. Use specific information from the teenager profiles in Task 1 to justify your answers.
+      </p>
+      <div style="font-size: 10pt;">
+        <p style="margin-bottom: 4px;"><strong>1. Which teenager prefers doing an activity online during the week rather than on the weekend? Give one reason from the text.</strong></p>
+        <div class="blank-line-wide" style="margin-bottom: 6px;"></div>
+
+        <p style="margin-bottom: 4px;"><strong>2. Why would Programme D (City Photography Marathon) NOT be suitable for Mateo’s main goal?</strong></p>
+        <div class="blank-line-wide" style="margin-bottom: 6px;"></div>
+
+        <p style="margin-bottom: 4px;"><strong>3. Which two teenagers are mainly motivated by learning a brand-new skill they have never tried before?</strong></p>
+        <div class="blank-line-wide" style="margin-bottom: 6px;"></div>
+      </div>
+
+      <div class="task-heading page-break">TASK 3. Multiple-Choice Reading (9 marks – 1.5 points each)</div>
+      <p style="font-size: 10pt; margin-bottom: 6px;">
+        Read the article below about a teenager who turned an everyday problem into an invention. For questions <strong>1–6</strong>, circle the correct answer (<strong>A, B, C, or D</strong>).
+      </p>
+
+      <div class="reading-box">
+        <div style="text-align: center; font-weight: bold; font-size: 11.5pt; margin-bottom: 6px;">
+          FROM A BROKEN BICYCLE TO A YOUTH INNOVATION AWARD
+        </div>
+        <p style="margin-bottom: 6px;">
+          Three years ago, fourteen-year-old Samuel Ortiz had never built anything more complicated than a wooden birdhouse. Today, however, he has won a national youth science prize for designing a low-cost solar light that attaches safely to bicycles and school backpacks. The idea began on a rainy Tuesday evening in November 2024. While Samuel was riding home from football practice, the battery on his bicycle lamp suddenly died. Because the street lights were broken, drivers could barely see him in the heavy rain. Although he arrived home safely, he felt frightened and realized that many students in his town faced the same danger every evening.
+        </p>
+        <p style="margin-bottom: 6px;">
+          The very next afternoon, Samuel started researching small solar panels online. At first, his prototypes were clumsy and failed whenever it rained. One early model even fell apart while he was testing it on a bumpy road! Nevertheless, Samuel is a remarkably determined and patient teenager. Instead of giving up, he asked his physics teacher for advice on waterproof materials and spent six months improving the circuit. By last April, he had created a lightweight, durable lamp that charges in just two hours of daylight and shines brightly for eight hours at night.
+        </p>
+        <p style="margin-bottom: 0;">
+          Since winning the national award last month, Samuel’s life has become much busier. Local newspapers have interviewed him twice, and a cycling charity has already ordered two hundred solar lamps for rural students. Next week, Samuel is travelling to Medellín to demonstrate his invention at an engineering exhibition. Looking further ahead, he is going to apply for a summer robotics scholarship so he can design affordable clean-energy devices for communities without reliable electricity. As Samuel explained to reporters, "You don’t need an expensive laboratory to solve a real problem—you just need curiosity and persistence."
+        </p>
+      </div>
+
+      <div style="font-size: 9.8pt;">
+        <p style="margin-bottom: 5px;">
+          <strong>1. What caused Samuel to think of inventing a solar bicycle light?</strong><br>
+          A. His physics teacher asked him to build a clean-energy project.<br>
+          B. His bicycle light stopped working while he was cycling home in the rain.<br>
+          C. He saw an advertisement for a national youth science competition.<br>
+          D. He wanted to replace his old wooden birdhouse with something modern.
+        </p>
+        <p style="margin-bottom: 5px;">
+          <strong>2. What happened to Samuel’s early prototypes?</strong><br>
+          A. They were immediately bought by a local cycling charity.<br>
+          B. They worked well at night but took too long to charge.<br>
+          C. They broke easily and did not work properly in wet weather.<br>
+          D. They were too bright for drivers on narrow streets.
+        </p>
+        <p style="margin-bottom: 5px;">
+          <strong>3. How did Samuel solve the technical problems with his design?</strong><br>
+          A. He copied a professional lamp he found in a shop.<br>
+          B. He got guidance from his teacher and worked on it for half a year.<br>
+          C. He stopped testing the lamp on bumpy roads.<br>
+          D. He asked newspapers to raise money for a laboratory.
+        </p>
+        <p style="margin-bottom: 5px;">
+          <strong>4. What has happened since Samuel won the national award?</strong><br>
+          A. He has started selling lamps in every city in Colombia.<br>
+          B. He has stopped attending his regular school classes.<br>
+          C. A charity has requested two hundred lamps for students in rural areas.<br>
+          D. He has already won a summer robotics scholarship.
+        </p>
+        <p style="margin-bottom: 5px;">
+          <strong>5. What is Samuel doing next week?</strong><br>
+          A. Presenting his solar device at an exhibition in Medellín.<br>
+          B. Testing a new birdhouse in his school garden.<br>
+          C. Travelling abroad to visit an international university.<br>
+          D. Giving his first interview to a local newspaper.
+        </p>
+        <p style="margin-bottom: 6px;">
+          <strong>6. What is the writer’s main purpose in this article?</strong><br>
+          A. To warn teenagers about the dangers of cycling in the rain.<br>
+          B. To explain how solar panels generate electricity.<br>
+          C. To show how a teenager’s persistence turned an everyday problem into a useful invention.<br>
+          D. To persuade schools to buy expensive science equipment.
+        </p>
+      </div>
+
+      <div class="task-heading">TASK 4. Vocabulary in Context (3 marks – 1 point each)</div>
+      <p style="font-size: 10pt; margin-bottom: 6px;">
+        Find words in the article above that match the following definitions. Write <strong>ONE word</strong> for each definition.
+      </p>
+      <div style="font-size: 10pt;">
+        <p style="margin-bottom: 4px;"><strong>1.</strong> awkwardly designed or poorly made (paragraph 2): <span class="blank-line"></span></p>
+        <p style="margin-bottom: 4px;"><strong>2.</strong> strong and able to last a long time without breaking (paragraph 2): <span class="blank-line"></span></p>
+        <p style="margin-bottom: 4px;"><strong>3.</strong> reasonably priced; not too expensive (paragraph 3): <span class="blank-line"></span></p>
+      </div>
+
+      <!-- =====================================================================
+           SECTION THREE: GRAMMAR & USE OF ENGLISH (25 MARKS)
+           ===================================================================== -->
+      <div class="section-banner page-break">
+        <span>SECTION 3 – GRAMMAR &amp; USE OF ENGLISH</span>
+        <span>/ 25 MARKS</span>
+      </div>
+
+      <div class="task-heading">TASK 1. Verb Tense Cloze (7 marks – 0.5 points each)</div>
+      <p style="font-size: 10pt; margin-bottom: 6px;">
+        Complete the text below with the correct form of the verb in brackets. Use the <strong>Present Simple, Present Continuous, Past Simple, Past Continuous, Present Perfect,</strong> or appropriate <strong>Future forms</strong> (<em>will, be going to, Present Continuous, Present Simple</em>).
+      </p>
+
+      <div class="reading-box" style="line-height: 1.85; font-size: 10pt;">
+        My older cousin Sofía is an adventurous journalist who <strong>1.</strong> <span class="blank-line"></span> (travel) to more than fifteen countries since she finished university. Right now, she <strong>2.</strong> <span class="blank-line"></span> (prepare) a documentary about wildlife conservation in the Amazon rainforest. Usually, Sofía <strong>3.</strong> <span class="blank-line"></span> (prefer) working alone, but this month she <strong>4.</strong> <span class="blank-line"></span> (collaborate) with two local photographers.<br>
+        Last year, while she <strong>5.</strong> <span class="blank-line"></span> (film) rare river dolphins in Leticia, a sudden tropical storm <strong>6.</strong> <span class="blank-line"></span> (destroy) her waterproof camera. Fortunately, she <strong>7.</strong> <span class="blank-line"></span> (not / lose) her memory cards because she had already backed them up!<br>
+        Sofía <strong>8.</strong> <span class="blank-line"></span> (never / forget) that scary afternoon, yet she still <strong>9.</strong> <span class="blank-line"></span> (believe) that nature journalism is the best job in the world. Next Monday, her flight to Manaus <strong>10.</strong> <span class="blank-line"></span> (leave) at 6:15 a.m., and she <strong>11.</strong> <span class="blank-line"></span> (meet) her camera crew at the airport at 4:30 a.m. Looking further into the future, Sofía <strong>12.</strong> <span class="blank-line"></span> (write) a book for young readers next year. I am sure her documentary <strong>13.</strong> <span class="blank-line"></span> (inspire) thousands of students, and I <strong>14.</strong> <span class="blank-line"></span> (watch) the premiere as soon as it appears on television!
+      </div>
+
+      <div class="task-heading">TASK 2. Question Formation (4 marks – 0.5 points each)</div>
+      <p style="font-size: 10pt; margin-bottom: 6px;">
+        Read the statements below and write complete questions asking about the <strong><u>underlined</u></strong> information. Pay close attention to verb tenses and auxiliary verbs.
+      </p>
+
+      <div style="font-size: 10pt;">
+        <p style="margin-bottom: 5px;"><strong>1.</strong> Matías has visited Cartagena <u>three times</u>.<br>
+        Question: <span class="blank-line-wide"></span></p>
+
+        <p style="margin-bottom: 5px;"><strong>2.</strong> They have lived in Bogotá <u>since 2018</u>.<br>
+        Question: <span class="blank-line-wide"></span></p>
+
+        <p style="margin-bottom: 5px;"><strong>3.</strong> <u>Daniela</u> organized the school charity event yesterday.<br>
+        Question: <span class="blank-line-wide"></span></p>
+
+        <p style="margin-bottom: 5px;"><strong>4.</strong> His parents were watching <u>a documentary</u> when the lights went out.<br>
+        Question: <span class="blank-line-wide"></span></p>
+
+        <p style="margin-bottom: 5px;"><strong>5.</strong> The museum train departs <u>at 8:45 a.m. tomorrow</u>.<br>
+        Question: <span class="blank-line-wide"></span></p>
+
+        <p style="margin-bottom: 5px;"><strong>6.</strong> She is going to study <u>environmental engineering</u> at university.<br>
+        Question: <span class="blank-line-wide"></span></p>
+
+        <p style="margin-bottom: 5px;"><strong>7.</strong> My brother usually practises basketball <u>in the school gymnasium</u>.<br>
+        Question: <span class="blank-line-wide"></span></p>
+
+        <p style="margin-bottom: 5px;"><strong>8.</strong> I called <u>my science teacher</u> after class to ask about the project.<br>
+        Question: <span class="blank-line-wide"></span></p>
+      </div>
+
+      <div class="task-heading page-break">TASK 3. Open Cloze (4 marks – 0.5 points each)</div>
+      <p style="font-size: 10pt; margin-bottom: 6px;">
+        Read the text below and write <strong>ONE word</strong> in each gap (1–8).
+      </p>
+
+      <div class="reading-box" style="line-height: 1.85; font-size: 10pt;">
+        Have you <strong>1.</strong> <span class="blank-line" style="min-width: 75px;"></span> tried night hiking in a national park? My family and I <strong>2.</strong> <span class="blank-line" style="min-width: 75px;"></span> loved outdoor adventures <strong>3.</strong> <span class="blank-line" style="min-width: 75px;"></span> more than five years, but we had <strong>4.</strong> <span class="blank-line" style="min-width: 75px;"></span> walked through a forest after sunset until last weekend. We arrived at the ranger station <strong>5.</strong> <span class="blank-line" style="min-width: 75px;"></span> soon as the sun went down. Our guide, who has worked in the park <strong>6.</strong> <span class="blank-line" style="min-width: 75px;"></span> 2019, gave everyone a red flashlight. We haven’t uploaded our photos <strong>7.</strong> <span class="blank-line" style="min-width: 75px;"></span>, because we have <strong>8.</strong> <span class="blank-line" style="min-width: 75px;"></span> returned home this afternoon!
+      </div>
+
+      <div class="task-heading">TASK 4. Multiple-Choice Vocabulary (5 marks – 0.5 points each)</div>
+      <p style="font-size: 10pt; margin-bottom: 6px;">
+        Read each sentence and circle the best option (<strong>A, B, C, or D</strong>) to complete the meaning accurately.
+      </p>
+
+      <div style="font-size: 9.8pt;">
+        <p style="margin-bottom: 4px;"><strong>1.</strong> After hiking up the steep mountain trail for four hours without resting, the students felt completely ______.<br>
+        A. tired &nbsp;&nbsp;&nbsp;&nbsp; B. exhausted &nbsp;&nbsp;&nbsp;&nbsp; C. chilly &nbsp;&nbsp;&nbsp;&nbsp; D. sleepy</p>
+
+        <p style="margin-bottom: 4px;"><strong>2.</strong> Martín never shares his markers with classmates and only thinks about what he wants. He can be quite ______.<br>
+        A. generous &nbsp;&nbsp;&nbsp;&nbsp; B. polite &nbsp;&nbsp;&nbsp;&nbsp; C. selfish &nbsp;&nbsp;&nbsp;&nbsp; D. caring</p>
+
+        <p style="margin-bottom: 4px;"><strong>3.</strong> Even though the wind on the glacier was ______ cold, our thermal jackets kept us warm.<br>
+        A. freezing &nbsp;&nbsp;&nbsp;&nbsp; B. extremely &nbsp;&nbsp;&nbsp;&nbsp; C. exhausted &nbsp;&nbsp;&nbsp;&nbsp; D. delighted</p>
+
+        <p style="margin-bottom: 4px;"><strong>4.</strong> Before handing in her essay, Clara checked every verb tense twice because she is a very ______ student.<br>
+        A. careless &nbsp;&nbsp;&nbsp;&nbsp; B. talkative &nbsp;&nbsp;&nbsp;&nbsp; C. careful &nbsp;&nbsp;&nbsp;&nbsp; D. argumentative</p>
+
+        <p style="margin-bottom: 4px;"><strong>5.</strong> Although Andrés looks ______ and serious at first, he is actually very funny once you get to know him.<br>
+        A. shy &nbsp;&nbsp;&nbsp;&nbsp; B. outgoing &nbsp;&nbsp;&nbsp;&nbsp; C. sociable &nbsp;&nbsp;&nbsp;&nbsp; D. loud</p>
+
+        <p style="margin-bottom: 4px;"><strong>6.</strong> My grandfather has ______ hair, round glasses, and a warm smile that makes everyone feel welcome.<br>
+        A. slim &nbsp;&nbsp;&nbsp;&nbsp; B. curly &nbsp;&nbsp;&nbsp;&nbsp; C. muscular &nbsp;&nbsp;&nbsp;&nbsp; D. tall</p>
+
+        <p style="margin-bottom: 4px;"><strong>7.</strong> We were ______ when our school robotics team won first place in the regional tournament!<br>
+        A. frightened &nbsp;&nbsp;&nbsp;&nbsp; B. delighted &nbsp;&nbsp;&nbsp;&nbsp; C. furious &nbsp;&nbsp;&nbsp;&nbsp; D. nervous</p>
+
+        <p style="margin-bottom: 4px;"><strong>8.</strong> Paula is extremely ______; she wants to become a surgeon and studies hard to achieve her goal.<br>
+        A. ambitious &nbsp;&nbsp;&nbsp;&nbsp; B. lazy &nbsp;&nbsp;&nbsp;&nbsp; C. shy &nbsp;&nbsp;&nbsp;&nbsp; D. hesitant</p>
+
+        <p style="margin-bottom: 4px;"><strong>9.</strong> Remember to ______ your passport and boarding pass in your front pocket before entering the airport.<br>
+        A. remind &nbsp;&nbsp;&nbsp;&nbsp; B. keep &nbsp;&nbsp;&nbsp;&nbsp; C. lend &nbsp;&nbsp;&nbsp;&nbsp; D. miss</p>
+
+        <p style="margin-bottom: 6px;"><strong>10.</strong> During the three-day camp, Diego packed his own bag and solved every problem without adult help; he is very ______.<br>
+        A. dependent &nbsp;&nbsp;&nbsp;&nbsp; B. independent &nbsp;&nbsp;&nbsp;&nbsp; C. argumentative &nbsp;&nbsp;&nbsp;&nbsp; D. timid</p>
+      </div>
+
+      <div class="task-heading">TASK 5. Complete the Text (5 marks – 0.5 points each)</div>
+      <p style="font-size: 10pt; margin-bottom: 6px;">
+        Read the text below and complete each gap (1–10) with <strong>ONE suitable word</strong>. The first letter of each missing word has been given.
+      </p>
+
+      <div class="reading-box" style="line-height: 1.85; font-size: 10pt;">
+        Our school’s annual Science &amp; Culture Fair is happening next Friday, and our seventh-grade class has <strong>1. a</strong><span class="blank-line" style="min-width: 75px;"></span> finished building our renewable-energy exhibit. We have worked on this project <strong>2. s</strong><span class="blank-line" style="min-width: 75px;"></span> early October, so everyone is excited to show the results. Yesterday, while we were <strong>3. t</strong><span class="blank-line" style="min-width: 75px;"></span> our wind turbine in the courtyard, the headteacher stopped to watch and praised our teamwork.<br>
+        Our team leader, Valentina, is an <strong>4. o</strong><span class="blank-line" style="min-width: 75px;"></span> and confident speaker who enjoys explaining how the generator works. In contrast, our designer Mateo is quieter, <strong>5. b</strong><span class="blank-line" style="min-width: 75px;"></span> he has drawn all the technical diagrams with incredible precision. None of us has <strong>6. e</strong><span class="blank-line" style="min-width: 75px;"></span> participated in a regional exhibition before, so this event is a big step.<br>
+        According to the official timetable, the judges <strong>7. a</strong><span class="blank-line" style="min-width: 75px;"></span> at 9:00 a.m. sharp. After the fair ends, our class is <strong>8. g</strong><span class="blank-line" style="min-width: 75px;"></span> to celebrate with a picnic in the park. Even if we do not win first prize, I know we <strong>9. w</strong><span class="blank-line" style="min-width: 75px;"></span> remember this experience for a long time because we have <strong>10. l</strong><span class="blank-line" style="min-width: 75px;"></span> so much about cooperation.
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       DOCUMENT 2: CONFIDENTIAL TEACHER ANSWER KEY, SCRIPTS & RUBRICS
+       ========================================================================= -->
+  <div id="doc-teacher-wrapper" class="hidden">
+    <div id="teacherKeySheet" class="exam-sheet">
+      <table class="exam-table" style="margin-bottom: 12px;">
+        <tr>
+          <td style="width: 25%; text-align: center; font-weight: bold;">COLEGIO<br>SAN TARSICIO</td>
+          <td style="width: 75%; text-align: center;">
+            <div style="font-weight: bold; font-size: 12.5pt;">CONFIDENTIAL TEACHER ANSWER KEY &amp; MARKING GUIDE</div>
+            <div style="font-size: 10.5pt; font-weight: bold;">SECOND TERM EVALUATION 2026–2027 – ENGLISH 7TH GRADE (MATÍAS GÓMEZ)</div>
+            <div style="font-size: 9pt;">Total Score: 75 Marks (Listening 25 · Reading 25 · Grammar &amp; Use of English 25)</div>
+          </td>
+        </tr>
+      </table>
+
+      <!-- SECTION 1 KEY & SCRIPTS -->
+      <div class="section-banner">
+        <span>1. SECTION ONE – LISTENING KEY &amp; AUDIO SCRIPTS</span>
+        <span>25 MARKS</span>
+      </div>
+
+      <table class="exam-table" style="font-size: 9.5pt; margin-bottom: 8px;">
+        <tr>
+          <td style="width: 50%;">
+            <strong>TASK 1 – Multiple Choice (15 marks · 2.5 pts each)</strong><br>
+            <strong>1. B</strong> (For the past six months)<br>
+            <strong>2. B</strong> (He felt exhausted because he was not used to waking up early)<br>
+            <strong>3. A</strong> (Helping release thirty young sea turtles into the ocean)<br>
+            <strong>4. B</strong> (He was revising for an important school science exam)<br>
+            <strong>5. C</strong> (They are presenting a marine conservation workshop at his school)<br>
+            <strong>6. A</strong> (He is going to study marine biology at university)
+          </td>
+          <td style="width: 50%;">
+            <strong>TASK 2 – Note Completion (10 marks · 1.25 pts each)</strong><br>
+            <em>(Accept exact spelling; max 3 words and/or a number)</em><br>
+            <strong>1.</strong> eleven / 11<br>
+            <strong>2.</strong> nine / 9<br>
+            <strong>3.</strong> minus twelve / -12<br>
+            <strong>4.</strong> 14th October / October 14th / October 14<br>
+            <strong>5.</strong> snowstorm / heavy snowstorm<br>
+            <strong>6.</strong> patient<br>
+            <strong>7.</strong> National Science Museum / Science Museum<br>
+            <strong>8.</strong> book / short book
+          </td>
+        </tr>
+      </table>
+
+      <div class="reading-box" style="font-size: 9.2pt;">
+        <strong>LISTENING SCRIPT – TRACK 1 (British English · Interview with Lucas Bennett):</strong><br>
+        <em>Interviewer:</em> Welcome to Teen Planet, Lucas. Tell us about your volunteer work at the coastal marine centre. Have you worked there since last summer?<br>
+        <em>Lucas:</em> Actually, I started in October, so I’ve been a volunteer there for the past six months. Before that, I used to visit the centre as a tourist when I was in seventh grade.<br>
+        <em>Interviewer:</em> What were your first few days like?<br>
+        <em>Lucas:</em> Well, I hadn’t cleaned a turtle tank before, so I had a lot to learn! Honestly, the hardest part was waking up at five in the morning every Saturday. I felt completely exhausted during my first week, even though the staff were super helpful.<br>
+        <em>Interviewer:</em> What has been your favourite moment so far?<br>
+        <em>Lucas:</em> Without a doubt, helping release thirty young sea turtles into the ocean last month. While they were crawling across the sand toward the waves, everyone on the beach cheered. It was unforgettable!<br>
+        <em>Interviewer:</em> Did you go on the research boat survey last Saturday?<br>
+        <em>Lucas:</em> Unfortunately, I couldn’t go. The weather was sunny and calm, and the boat left right on schedule at seven, but I stayed home because I was revising for a big school science exam.<br>
+        <em>Interviewer:</em> What are your plans for the next few weeks?<br>
+        <em>Lucas:</em> Next Friday afternoon, our volunteer team is presenting a marine conservation workshop at my school. Looking further ahead, I’ve already decided that I’m going to study marine biology at university. I think I’ll probably apply for a summer internship on a research ship once I finish school!
+      </div>
+
+      <div class="reading-box" style="font-size: 9.2pt;">
+        <strong>LISTENING SCRIPT – TRACK 2 (British English · Talk on Explorer Elena Morales):</strong><br>
+        <em>Speaker:</em> Good morning, students. Today we are looking at the achievements of eighteen-year-old explorer Elena Morales. Elena has loved mountain climbing since she was eleven years old, when her father took her on her first Andean trek. Since then, she has climbed nine major peaks across South America. However, her expedition last month was her toughest challenge yet. Before that trip, she had never experienced temperatures below minus twelve degrees Celsius. Elena and her team arrived at the base camp on 14th October and began their climb the next morning. Two days later, while they were crossing a narrow ice ridge, a sudden snowstorm forced them to stop inside their tents for three hours. Thanks to her training, Elena stayed calm because she is a very patient and determined leader, and the team reached the summit safely the next day. Next month, Elena is giving a public talk at the National Science Museum in Bogotá, and next year she is going to write a book to inspire teenage adventurers around the world.
+      </div>
+
+      <!-- SECTION 2 KEY -->
+      <div class="section-banner page-break">
+        <span>2. SECTION TWO – READING COMPREHENSION KEY</span>
+        <span>25 MARKS</span>
+      </div>
+
+      <table class="exam-table" style="font-size: 9.5pt;">
+        <tr>
+          <td style="width: 50%;">
+            <strong>TASK 1 – Matching People with Texts (10 marks · 2 pts each)</strong><br>
+            <strong>1. C</strong> (Mateo – shy, wants confidence &amp; performing on stage → Junior Theatre Workshop)<br>
+            <strong>2. B</strong> (Valeria – loves nature, mountain air &amp; wildlife → Andean Cloud Forest Trail)<br>
+            <strong>3. A</strong> (Tomás – technology, beginner-friendly team workshop → Young Robotics &amp; Coding Lab)<br>
+            <strong>4. G</strong> (Camila – caring, helping neighbourhood, preparing dishes → Community Kitchen)<br>
+            <strong>5. F</strong> (Sebastián – imaginative, weekday evenings from home, mystery stories → Creative Short-Story Club)<br>
+            <em>(Extra unused distractors: D, E, H)</em>
+          </td>
+          <td style="width: 50%;">
+            <strong>TASK 2 – Short Answer Questions (3 marks · 1 pt each)</strong><br>
+            <em>(Award 1 mark per grammatically clear complete sentence supported by the text)</em><br>
+            <strong>1.</strong> Sebastián prefers doing an activity online during the week because he likes quiet activities he can do from home on weekday evenings.<br>
+            <strong>2.</strong> Programme D is not suitable because Mateo wants to build confidence speaking in public and performing, whereas Programme D focuses on street photography.<br>
+            <strong>3.</strong> Tomás and Mateo are motivated to try new skills: Tomás has never built a machine before, and Mateo wants to overcome his shyness on stage.<br><br>
+            <strong>TASK 3 – Multiple-Choice Reading (9 marks · 1.5 pts each)</strong><br>
+            <strong>1. B</strong> · <strong>2. C</strong> · <strong>3. B</strong> · <strong>4. C</strong> · <strong>5. A</strong> · <strong>6. C</strong><br><br>
+            <strong>TASK 4 – Vocabulary in Context (3 marks · 1 pt each)</strong><br>
+            <strong>1.</strong> clumsy &nbsp;&nbsp;|&nbsp;&nbsp; <strong>2.</strong> durable &nbsp;&nbsp;|&nbsp;&nbsp; <strong>3.</strong> affordable
+          </td>
+        </tr>
+      </table>
+
+      <!-- SECTION 3 KEY -->
+      <div class="section-banner">
+        <span>3. SECTION THREE – GRAMMAR &amp; USE OF ENGLISH KEY</span>
+        <span>25 MARKS</span>
+      </div>
+
+      <table class="exam-table" style="font-size: 9.3pt;">
+        <tr>
+          <td style="width: 50%;">
+            <strong>TASK 1 – Verb Tense Cloze (7 marks · 0.5 pts each)</strong><br>
+            <strong>1.</strong> has travelled / has traveled<br>
+            <strong>2.</strong> is preparing<br>
+            <strong>3.</strong> prefers<br>
+            <strong>4.</strong> is collaborating<br>
+            <strong>5.</strong> was filming<br>
+            <strong>6.</strong> destroyed<br>
+            <strong>7.</strong> didn’t lose / did not lose<br>
+            <strong>8.</strong> has never forgotten<br>
+            <strong>9.</strong> believes <em>(stative verb)</em><br>
+            <strong>10.</strong> leaves <em>(Present Simple for schedule)</em><br>
+            <strong>11.</strong> is meeting <em>(Present Continuous arrangement)</em><br>
+            <strong>12.</strong> is going to write <em>(long-term plan/intention)</em><br>
+            <strong>13.</strong> will inspire <em>(prediction after "I am sure")</em><br>
+            <strong>14.</strong> will watch / am going to watch
+          </td>
+          <td style="width: 50%;">
+            <strong>TASK 2 – Question Formation (4 marks · 0.5 pts each)</strong><br>
+            <strong>1.</strong> How many times has Matías visited Cartagena?<br>
+            <strong>2.</strong> How long have they lived in Bogotá?<br>
+            <strong>3.</strong> Who organized the school charity event yesterday?<br>
+            <strong>4.</strong> What were his parents watching when the lights went out?<br>
+            <strong>5.</strong> What time / When does the museum train depart tomorrow?<br>
+            <strong>6.</strong> What is she going to study at university?<br>
+            <strong>7.</strong> Where does your/my brother usually practise basketball?<br>
+            <strong>8.</strong> Who did you call after class (to ask about the project)?<br><br>
+            <strong>TASK 3 – Open Cloze (4 marks · 0.5 pts each)</strong><br>
+            <strong>1.</strong> ever · <strong>2.</strong> have · <strong>3.</strong> for · <strong>4.</strong> never · <strong>5.</strong> as · <strong>6.</strong> since · <strong>7.</strong> yet · <strong>8.</strong> just
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <strong>TASK 4 – Multiple-Choice Vocabulary (5 marks · 0.5 pts each)</strong><br>
+            <strong>1. B</strong> (exhausted) · <strong>2. C</strong> (selfish) · <strong>3. B</strong> (extremely) · <strong>4. C</strong> (careful) · <strong>5. A</strong> (shy) · <strong>6. B</strong> (curly) · <strong>7. B</strong> (delighted) · <strong>8. A</strong> (ambitious) · <strong>9. B</strong> (keep) · <strong>10. B</strong> (independent)
+          </td>
+          <td>
+            <strong>TASK 5 – Complete the Text (5 marks · 0.5 pts each)</strong><br>
+            <strong>1.</strong> already · <strong>2.</strong> since · <strong>3.</strong> testing · <strong>4.</strong> outgoing · <strong>5.</strong> but · <strong>6.</strong> ever · <strong>7.</strong> arrive · <strong>8.</strong> going · <strong>9.</strong> will · <strong>10.</strong> learned / learnt
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SCRIPTS FOR TAB SWITCHING, BRITISH AUDIO TTS, AND REAL PDF GENERATION
+       ========================================================================= -->
+  <script>
+    // Structured multi-speaker segments for realistic British English dialogue & narration
+    const LISTENING_TRACKS = {
+      track1: {
+        title: 'Track 1 – Interview with Lucas Bennett (Task 1)',
+        segments: [
+          { role: 'narrator', text: 'Section One, Listening Comprehension. Task One. You will hear an interview with a sixteen-year-old student called Lucas Bennett. Listen carefully. You will hear the recording twice.' },
+          { role: 'interviewer', text: 'Welcome to Teen Planet, Lucas. Tell us about your volunteer work at the coastal marine centre. Have you worked there since last summer?' },
+          { role: 'student', text: 'Actually, I started in October, so I have been a volunteer there for the past six months. Before that, I used to visit the centre as a tourist when I was in seventh grade.' },
+          { role: 'interviewer', text: 'What were your first few days like?' },
+          { role: 'student', text: 'Well, I had not cleaned a turtle tank before, so I had a lot to learn! Honestly, the hardest part was waking up at five in the morning every Saturday. I felt completely exhausted during my first week, even though the staff were super helpful.' },
+          { role: 'interviewer', text: 'What has been your favourite moment so far?' },
+          { role: 'student', text: 'Without a doubt, helping release thirty young sea turtles into the ocean last month. While they were crawling across the sand toward the waves, everyone on the beach cheered. It was unforgettable!' },
+          { role: 'interviewer', text: 'Did you go on the research boat survey last Saturday?' },
+          { role: 'student', text: 'Unfortunately, I could not go. The weather was sunny and calm, and the boat left right on schedule at seven, but I stayed home because I was revising for a big school science exam.' },
+          { role: 'interviewer', text: 'What are your plans for the next few weeks?' },
+          { role: 'student', text: 'Next Friday afternoon, our volunteer team is presenting a marine conservation workshop at my school. Looking further ahead, I have already decided that I am going to study marine biology at university. I think I will probably apply for a summer internship on a research ship once I finish school!' }
+        ]
+      },
+      track2: {
+        title: 'Track 2 – Young Explorer Profile: Elena Morales (Task 2)',
+        segments: [
+          { role: 'narrator', text: 'Section One, Listening Comprehension. Task Two. You will hear a speaker giving a talk about a young explorer called Elena Morales. Complete the notes. You will hear the recording twice.' },
+          { role: 'speaker', text: 'Good morning, students. Today we are looking at the achievements of eighteen-year-old explorer Elena Morales. Elena has loved mountain climbing since she was eleven years old, when her father took her on her first Andean trek. Since then, she has climbed nine major peaks across South America. However, her expedition last month was her toughest challenge yet. Before that trip, she had never experienced temperatures below minus twelve degrees Celsius. Elena and her team arrived at the base camp on fourteenth October and began their climb the next morning. Two days later, while they were crossing a narrow ice ridge, a sudden snowstorm forced them to stop inside their tents for three hours. Thanks to her training, Elena stayed calm because she is a very patient and determined leader, and the team reached the summit safely the next day. Next month, Elena is giving a public talk at the National Science Museum in Bogotá, and next year she is going to write a book to inspire teenage adventurers around the world.' }
+        ]
+      }
+    };
+
+    let audioSessionId = 0;
+    let isAudioPaused = false;
+    let availableVoices = [];
+
+    function loadBrowserVoices() {
+      if ('speechSynthesis' in window) {
+        availableVoices = window.speechSynthesis.getVoices();
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      loadBrowserVoices();
+      window.speechSynthesis.onvoiceschanged = loadBrowserVoices;
+    }
+
+    // Select distinct UK English voices for interviewer, teenager, and narrator
+    function pickBritishVoice(role) {
+      if (!availableVoices.length) loadBrowserVoices();
+      const gbVoices = availableVoices.filter(v =>
+        v.lang && (v.lang.toLowerCase().includes('en-gb') || v.lang.toLowerCase().includes('en_gb'))
+      );
+      const enVoices = gbVoices.length ? gbVoices : availableVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+
+      if (!enVoices.length) return { voice: null, pitch: 1.0 };
+
+      const femaleVoice = enVoices.find(v => /female|libby|sonia|hazel|kate|serena|victoria|susan|google uk english female/i.test(v.name)) || enVoices[0];
+      const maleVoice = enVoices.find(v => /male|ryan|daniel|george|oliver|arthur|google uk english male/i.test(v.name)) || enVoices[enVoices.length - 1] || enVoices[0];
+
+      if (role === 'interviewer') {
+        return { voice: femaleVoice, pitch: 1.06 };
+      }
+      if (role === 'student') {
+        return { voice: maleVoice, pitch: 1.12 };
+      }
+      if (role === 'speaker') {
+        return { voice: femaleVoice, pitch: 1.0 };
+      }
+      return { voice: maleVoice, pitch: 0.96 };
+    }
+
+    // Play pleasant Cambridge-style exam chime using Tone.js
+    async function playExamChime(type = 'start') {
+      try {
+        if (typeof Tone === 'undefined') return;
+        await Tone.start();
+        const synth = new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: 'sine' },
+          envelope: { attack: 0.02, decay: 0.25, sustain: 0.1, release: 0.6 }
+        }).toDestination();
+        synth.volume.value = -10;
+        const now = Tone.now();
+        if (type === 'start') {
+          synth.triggerAttackRelease('E5', '8n', now);
+          synth.triggerAttackRelease('G#5', '8n', now + 0.18);
+          synth.triggerAttackRelease('B5', '4n', now + 0.36);
+        } else if (type === 'repeat') {
+          synth.triggerAttackRelease('G5', '8n', now);
+          synth.triggerAttackRelease('C6', '4n', now + 0.2);
+        } else {
+          synth.triggerAttackRelease('B5', '8n', now);
+          synth.triggerAttackRelease('E5', '4n', now + 0.2);
+        }
+      } catch (e) {}
+    }
+
+    function updateAudioUI(statusText, progressPct) {
+      const badge = document.getElementById('audioStatusBadge');
+      const bar = document.getElementById('audioProgressBar');
+      if (badge) badge.textContent = statusText;
+      if (bar) bar.style.width = `${Math.min(100, Math.max(0, progressPct))}%`;
+    }
+
+    function speakSegment(segment, rate, sessionId) {
+      return new Promise(resolve => {
+        if (sessionId !== audioSessionId) {
+          resolve();
+          return;
+        }
+        const utter = new SpeechSynthesisUtterance(segment.text);
+        const picked = pickBritishVoice(segment.role);
+        if (picked.voice) utter.voice = picked.voice;
+        utter.lang = 'en-GB';
+        utter.rate = rate;
+        utter.pitch = picked.pitch;
+        utter.onend = () => setTimeout(resolve, 260);
+        utter.onerror = () => resolve();
+        window.speechSynthesis.speak(utter);
+      });
+    }
+
+    function waitMs(ms, sessionId) {
+      return new Promise(resolve => {
+        const start = Date.now();
+        const timer = setInterval(() => {
+          if (sessionId !== audioSessionId) {
+            clearInterval(timer);
+            resolve();
+          } else if (!isAudioPaused && Date.now() - start >= ms) {
+            clearInterval(timer);
+            resolve();
+          }
+        }, 120);
+      });
+    }
+
+    async function playExamAudio(trackKey) {
+      if (!('speechSynthesis' in window)) {
+        updateAudioUI('Speech synthesis not supported in this browser.', 0);
+        return;
+      }
+      stopExamAudio();
+      const mySession = ++audioSessionId;
+      isAudioPaused = false;
+
+      const track = LISTENING_TRACKS[trackKey];
+      const baseRate = parseFloat(document.getElementById('audioSpeedSelect').value) || 0.93;
+      const playTwice = document.getElementById('examDoublePlayToggle').checked;
+      const totalPasses = playTwice ? 2 : 1;
+      const totalSteps = track.segments.length * totalPasses;
+      let completedSteps = 0;
+
+      for (let pass = 1; pass <= totalPasses; pass++) {
+        if (mySession !== audioSessionId) return;
+
+        if (pass === 1) {
+          updateAudioUI(`🔔 Playing ${track.title} — First Listening (1/${totalPasses})`, 2);
+          await playExamChime('start');
+          await waitMs(650, mySession);
+        } else {
+          updateAudioUI(`⏳ 5-second exam pause before Second Listening...`, 50);
+          await waitMs(4500, mySession);
+          if (mySession !== audioSessionId) return;
+          await playExamChime('repeat');
+          await speakSegment({ role: 'narrator', text: 'Now listen to the recording again.' }, baseRate, mySession);
+          await waitMs(400, mySession);
+        }
+
+        for (let i = 0; i < track.segments.length; i++) {
+          if (mySession !== audioSessionId) return;
+          const seg = track.segments[i];
+          const speakerLabel =
+            seg.role === 'interviewer' ? 'Interviewer' :
+            seg.role === 'student' ? 'Lucas Bennett' :
+            seg.role === 'speaker' ? 'Presenter' : 'Exam Instructions';
+
+          const pct = Math.round(((completedSteps + 0.5) / totalSteps) * 100);
+          updateAudioUI(`🎙️ ${track.title} · Pass ${pass}/${totalPasses} · Speaking: ${speakerLabel}`, pct);
+
+          await speakSegment(seg, baseRate, mySession);
+          completedSteps++;
+        }
+      }
+
+      if (mySession === audioSessionId) {
+        await playExamChime('end');
+        updateAudioUI(`✅ Finished ${track.title}. Check your answers carefully.`, 100);
+      }
+    }
+
+    function togglePauseExamAudio() {
+      if (!('speechSynthesis' in window)) return;
+      if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+        window.speechSynthesis.pause();
+        isAudioPaused = true;
+        updateAudioUI('⏸ Audio Paused — Click Pause / Resume to continue', parseFloat(document.getElementById('audioProgressBar').style.width) || 0);
+      } else if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+        isAudioPaused = false;
+        updateAudioUI('▶️ Resuming Exam Audio...', parseFloat(document.getElementById('audioProgressBar').style.width) || 0);
+      }
+    }
+
+    function stopExamAudio() {
+      audioSessionId++;
+      isAudioPaused = false;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      updateAudioUI('⏹ Audio Stopped · Ready', 0);
+    }
+
+    function exportAudioCueSheet() {
+      const content = [
+        'COLEGIO SAN TARSICIO – SECOND TERM EVALUATION 2026–2027',
+        'SECTION 1: LISTENING COMPREHENSION AUDIO SCRIPTS & TIMING CUES',
+        '==============================================================',
+        '',
+        'TRACK 1: INTERVIEW WITH LUCAS BENNETT (TASK 1)',
+        ...LISTENING_TRACKS.track1.segments.map(s => `[${s.role.toUpperCase()}]: ${s.text}`),
+        '',
+        '--------------------------------------------------------------',
+        'TRACK 2: YOUNG EXPLORER PROFILE – ELENA MORALES (TASK 2)',
+        ...LISTENING_TRACKS.track2.segments.map(s => `[${s.role.toUpperCase()}]: ${s.text}`)
+      ].join('\n');
+
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Section1_Listening_Audio_Scripts_San_Tarsicio.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function switchDocTab(tab) {
+      const studentWrap = document.getElementById('doc-student-wrapper');
+      const teacherWrap = document.getElementById('doc-teacher-wrapper');
+      const btnStudent = document.getElementById('tabStudent');
+      const btnTeacher = document.getElementById('tabTeacher');
+
+      if (tab === 'student') {
+        studentWrap.classList.remove('hidden');
+        teacherWrap.classList.add('hidden');
+        btnStudent.className = 'bg-white text-slate-900 px-3.5 py-2 rounded-lg cursor-pointer';
+        btnTeacher.className = 'bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/50 px-3.5 py-2 rounded-lg cursor-pointer';
+      } else {
+        studentWrap.classList.add('hidden');
+        teacherWrap.classList.remove('hidden');
+        btnTeacher.className = 'bg-amber-400 text-slate-950 px-3.5 py-2 rounded-lg cursor-pointer';
+        btnStudent.className = 'bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 px-3.5 py-2 rounded-lg cursor-pointer';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function exportStudentPDF() {
+      const element = document.getElementById('studentExamSheet');
+      const wasHidden = document.getElementById('doc-student-wrapper').classList.contains('hidden');
+      if (wasHidden) document.getElementById('doc-student-wrapper').classList.remove('hidden');
+
+      html2pdf().set({
+        margin: [8, 8, 8, 8],
+        filename: 'Matias_Gomez_Second_Term_Evaluation_2026-2027.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: { mode: ['css', 'legacy'] }
+      }).from(element).save().then(() => {
+        if (wasHidden) document.getElementById('doc-student-wrapper').classList.add('hidden');
+      });
+    }
+
+    function exportTeacherPDF() {
+      const element = document.getElementById('teacherKeySheet');
+      const wasHidden = document.getElementById('doc-teacher-wrapper').classList.contains('hidden');
+      if (wasHidden) document.getElementById('doc-teacher-wrapper').classList.remove('hidden');
+
+      html2pdf().set({
+        margin: [8, 8, 8, 8],
+        filename: 'Teacher_Answer_Key_Second_Term_Evaluation_2026-2027.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: { mode: ['css', 'legacy'] }
+      }).from(element).save().then(() => {
+        if (wasHidden) document.getElementById('doc-teacher-wrapper').classList.add('hidden');
+      });
+    }
+  </script>
+</body>
+</html>
